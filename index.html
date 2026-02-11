@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>Desi Mart – Local Kirana</title>
+  <meta name="theme-color" content="#2e7d32"/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<!-- CART MODAL -->
+<div id="cart-modal" class="cart-modal hidden">
+  <div class="cart-box">
+    <h3>Your Cart</h3>
+
+    <div id="cart-items"></div>
+
+    <div class="total">
+      Total: ₹<span id="cart-total">0</span>
+    </div>
+
+    <!-- New: Payment Method Selection -->
+    <div style="margin: 16px 0; padding: 12px; background: #f8f9fa; border-radius: 8px;">
+      <p style="font-weight: 600; margin-bottom: 10px;">Payment Method</p>
+      
+      <label style="display: block; margin: 8px 0;">
+        <input type="radio" name="payment" value="cod" checked> Cash on Delivery (COD)
+      </label>
+      
+      <label style="display: block; margin: 8px 0;">
+        <input type="radio" name="payment" value="upi"> UPI Payment
+      </label>
+      
+      <div id="upi-instructions" style="display:none; margin-top:12px; padding:10px; background:#e8f5e9; border-radius:8px; font-size:0.9rem;">
+        Pay ₹<span id="upi-amount">0</span> to <strong>desimart@upi</strong><br>
+        Or scan QR (demo):
+        <div style="margin-top:10px; text-align:center;">
+          <!-- You can replace with real QR image later -->
+          <p style="color:#2e7d32; font-weight:bold;">UPI QR Coming Soon</p>
+        </div>
+      </div>
+    </div>
+
+    <button id="place-order" class="btn-full">Place Order</button>
+    <button id="close-cart" class="btn-full cancel">Close</button>
+  </div>
+</div>
+<!-- LOGIN MODAL -->
+<div id="login-modal" class="cart-modal hidden">
+  <div class="cart-box">
+    <h3>Login / Register</h3>
+    <p style="font-size:0.9rem; color:#555; text-align:center; margin-bottom:16px;">
+      Just once — for fast delivery
+    </p>
+
+    <input id="login-phone"   type="tel"    placeholder="10-digit Mobile Number" maxlength="10" required>
+    <input id="login-name"    type="text"   placeholder="Full Name" required>
+    <input id="login-area"    type="text"   placeholder="Village / Area / Society">
+    <input id="login-pincode" type="text"   placeholder="Pincode" maxlength="6">
+
+    <button id="login-btn" class="btn-full">Continue</button>
+    <button id="close-login" class="btn-full cancel">Cancel</button>
+  </div>
+</div>
+
+
+
+
+  <!-- CUSTOMER DETAILS MODAL -->
+<div id="customer-modal" class="cart-modal hidden">
+  <div class="cart-box">
+    <h3>Your Details (One Time)</h3>
+
+    <input id="cust-name" type="text" placeholder="Your Name" />
+    <input id="cust-phone" type="tel" placeholder="10-digit Mobile Number" maxlength="10" />
+    <textarea id="cust-address" placeholder="Full Address"></textarea>
+
+    <button id="save-and-order" class="btn-full">Save & Place Order</button>
+    <button id="close-customer" class="btn-full cancel">Cancel</button>
+  </div>
+</div>
+
+
+<!-- main code start here  -->
+  <header>
+    <div class="logo">Desi Mart</div>
+    <div class="nav-right">
+      <div class="cart-icon">
+        🛒
+        <span class="cart-count" id="cart-count">0</span>
+      </div>
+      <a href="#" id="login-link" style="font-size:1.1rem;">Login</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Free Delivery<br>Within <span class="highlight">3 KM</span></h1>
+    <p id="note">Minimum order ₹100 • Your local kirana delivered fast</p>
+
+    <div class="location-bar">
+      <input type="text" id="location" placeholder="Enter pincode or area" />
+      <button id="check-location">Check</button>
+    </div>
+  </section>
+
+
+
+  <!--  this is for search war  -->
+
+  </section>  <!-- end of hero -->
+
+<!-- SEARCH BAR - ADD HERE -->
+<section class="search-section">
+  <div class="search-container">
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="Search products...">
+    </div>
+  </div>
+</section>
+
+
+
+  
+      <!-- Profile content can go here later -->
+    </div>
+  </div>
+
+  <section class="products-section">
+    <h3 class="section-title">Popular Items</h3>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="Basmati Rice.jpg" alt="Basmati Rice" class="product-img">
+        <div class="product-name">India Gate Basmati Rice</div>
+        <div class="product-price">₹92/kg</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+    
+        <img src="chips.jpg" alt="Potato Chips" class="product-img">
+        <div class="product-name">Potato chips</div>
+        <div class="product-price">₹5/pack</div>
+        <button  class="add-btn add-to-cart" </a>Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="paral je.jpg" alt="Parle-G" class="product-img">
+        <div class="product-name">Parle-G biscuit</div>
+        <div class="product-price">₹25 (6 piece)</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="maggie.jpg" alt="Maggi" class="product-img">
+        <div class="product-name">Maggi (Masala)</div>
+        <div class="product-price">₹5/pack</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="onilon image.jpg" alt="Onion" class="product-img">
+        <div class="product-name">Onion</div>
+        <div class="product-price">₹23/kg</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="massor.jpg" alt="Masur Dal" class="product-img">
+        <div class="product-name">Masur Dal</div>
+        <div class="product-price">₹78/kg</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="kurkure image.jpg" alt="Kurkure" class="product-img">
+        <div class="product-name">Kurkure</div>
+        <div class="product-price">₹5/pack</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="wheel image.jpg" alt="Wheel Detergent" class="product-img">
+        <div class="product-name">Active Wheel</div>
+        <div class="product-price">₹65/kg</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="sccoter image.jpg" alt="Scooter Engine Oil" class="product-img">
+        <div class="product-name">Scooter Engine Oil</div>
+        <div class="product-price">₹150/litre</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+      <div class="product-card">
+        <img src="Aashirvaad Atta.jpg" alt="Aashirvaad Atta" class="product-img">
+        <div class="product-name">Aashirvaad Atta</div>
+        <div class="product-price">₹92/kg</div>
+        <button class="add-btn add-to-cart">Add</button>
+      </div>
+
+    </div>
+  </section>
+
+  
+   <!-- order section  -->
+<section class="products-section">
+  <h3 class="section-title">Track My Order</h3>
+  <div id="order-details">
+    <p id="order-status">No active order</p>
+    <p id="order-date"></p>
+    <p id="order-payment"></p>
+    <p id="order-items"></p>
+  </div>
+</section>
+
+  <footer>
+    Free delivery within 3 km • Sonbarsa Shah & nearby • © 2026 Desi Mart
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
